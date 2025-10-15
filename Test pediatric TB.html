@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Program Components Overview</title>
+<style>
+  body {
+    font-family: "Segoe UI", sans-serif;
+    margin: 0;
+    background: #f3f4f6;
+    color: #1f2937;
+  }
+
+  h1 {
+    text-align: center;
+    color: #1e3a8a;
+    margin: 20px 0;
+  }
+
+  /* Overview Nodes */
+  #overview {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+    margin-top: 50px;
+  }
+  .node {
+    background: #fff;
+    color: #000;
+    border-radius: 15px;
+    width: 150px;
+    height: 150px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+    font-size: 1em;
+  }
+  .node:hover { transform: translateY(-3px) scale(1.05); }
+  .icon { font-size: 2.5em; margin-bottom: 10px; }
+  .label { font-weight: 700; font-size: 1.05em; }
+
+  /* Community Engagement Flow */
+  #community-flow {
+    display: none;
+    margin: 50px auto;
+    width: 95%;
+  }
+
+  .ce-node-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-top: 40px;
+    padding-bottom: 20px;
+  }
+
+  .ce-node-card {
+    background: #fff;
+    color: #000;
+    border: 2px solid #000;
+    border-radius: 10px;
+    width: 120px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+    flex-shrink: 0;
+    font-size: 0.9em;
+  }
+  .ce-node-card:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 6px 15px rgba(0,0,0,0.2); }
+  .ce-node-card.active { transform: scale(1.05); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+  .ce-node-card.faded { opacity: 0.3; }
+
+  .ce-node-card .ce-icon { font-size: 2em; margin-bottom: 6px; }
+  .ce-node-card .ce-strategy { font-weight: 700; color: #000; font-size: 0.95em; }
+
+  .ce-details {
+    display: none;
+    background: #fff;
+    border-left: 4px solid #000;
+    border-radius: 10px;
+    padding: 20px 25px;
+    max-width: 900px;
+    margin: 20px auto;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  }
+  .ce-details.active { display: block; }
+  .ce-details h2 { color: #000; margin-top: 0; font-size: 1.2em; }
+  .ce-details p { line-height: 1.5; font-size: 0.95em; }
+  .question { background: #f0f0f0; border-left: 3px solid #000; padding: 8px 12px; border-radius: 5px; margin-top: 10px; font-style: italic; font-size: 0.85em; transition: all 0.3s ease; }
+  .question.active { font-weight: 700; background: #d1eaff; transform: scale(1.02); }
+  .back-btn { display: block; margin: 15px auto 0; padding: 8px 18px; background: #000; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 0.95em; transition: background 0.3s ease; }
+  .back-btn:hover { background: #333; }
+
+  @media (max-width: 1024px) { .ce-node-container { flex-wrap: wrap; justify-content: center; } }
+</style>
+</head>
+<body>
+
+<h1 id="page-title">Program Components Overview</h1>
+
+<div id="overview">
+  <div class="node" onclick="openCEFlow()">
+    <div class="icon">🤝</div>
+    <div class="label">Community Engagement</div>
+  </div>
+  <div class="node">
+    <div class="icon">🏥</div>
+    <div class="label">Public Hubsites</div>
+  </div>
+  <div class="node">
+    <div class="icon">💼</div>
+    <div class="label">Private Sector</div>
+  </div>
+</div>
+
+<div id="community-flow">
+  <div class="ce-node-container" id="ce-nodes">
+    <div class="ce-node-card" data-index="0"><div class="ce-icon">👶</div><div class="ce-strategy">Child Health Stakeholders</div></div>
+    <div class="ce-node-card" data-index="1"><div class="ce-icon">📚</div><div class="ce-strategy">Cascade Trainings</div></div>
+    <div class="ce-node-card" data-index="2"><div class="ce-icon">🎯</div><div class="ce-strategy">QR Referrals Demo</div></div>
+    <div class="ce-node-card" data-index="3"><div class="ce-icon">📰</div><div class="ce-strategy">Posters/Pamphlets</div></div>
+    <div class="ce-node-card" data-index="4"><div class="ce-icon">📈</div><div class="ce-strategy">Tracking Referrals</div></div>
+    <div class="ce-node-card" data-index="5"><div class="ce-icon">🛠️</div><div class="ce-strategy">Management of Referrals</div></div>
+    <div class="ce-node-card" data-index="6"><div class="ce-icon">💬</div><div class="ce-strategy">Feedback Sharing</div></div>
+    <div class="ce-node-card" data-index="7"><div class="ce-icon">📊</div><div class="ce-strategy">Monthly Reports</div></div>
+  </div>
+
+  <div id="ce-detail">
+    <h2 id="ce-title"></h2>
+    <p id="ce-key-action"></p>
+    <div id="ce-questions"></div>
+    <button class="back-btn" onclick="backToOverview()">⬅ Back to Overview</button>
+  </div>
+</div>
+
+<script>
+const ceNodes = document.querySelectorAll('.ce-node-card');
+const ceDetail = document.getElementById('ce-detail');
+const ceTitle = document.getElementById('ce-title');
+const ceKeyAction = document.getElementById('ce-key-action');
+const ceQuestions = document.getElementById('ce-questions');
+const pageTitle = document.getElementById('page-title');
+
+const ceData = [
+  {title:"Child Health Stakeholders Engagement", keyAction:"Engage Child health programmes (RBSK, RKSK, SHWP), WCD, Primary providers (CHO, PHC MOs) and FLWs (ASHA, AWW, ANMs).", questions:["Are all child health stakeholders engaged in the district?"]},
+  {title:"Cascade Trainings", keyAction:"Conduct child health consultation meetings, district & block-level ToTs, and down trainings covering all HWCs, PHCs, and sectors.", questions:["Check whether all child health stakeholders are included in the Training MIS.","Check whether all Block-level ToTs are completed and updated.","Have down-trainings been conducted in all HWCs, PHCs, and sectors?","Does the district staff maintain block-ToT WhatsApp group and monitor trainings?","Are attendance sheets uploaded to Training MIS Google Drive?"]},
+  {title:"Demonstration of QR Referrals", keyAction:"Provide demos in all trainings and review meetings; remind stakeholders about QR referrals.", questions:["Has a demo been provided to all stakeholders?","Are stakeholders aware of questions in the QR referral Google Form?","Do stakeholders feel this is an easy way to get alerts about child presumptive TB referrals?"]},
+  {title:"Distribution of Posters/Pamphlets", keyAction:"Distribute posters/pamphlets with QR codes in trainings; place posters at PHC, HWC, AWC; ensure ASHA & AWW have pamphlets.", questions:["Have QR codes been shared as hard copies with FLWs?","Is soft copy sharing effective or is hard copy needed?"]},
+  {title:"Tracking of Referrals", keyAction:"District staff check new referrals daily via QR referral Google Sheet and call child caretaker same day.", questions:["Has access to QR Google Sheet been provided?","Is there a shortcut on TAB home screen for easy access?","Are DPM and DPC coordinating same-day referrals?"]},
+  {title:"Management of Referrals", keyAction:"Timely coordination with caretakers and hub site staff; build rapport with site staff for follow-up.", questions:["Is staff building rapport with site-level staff for coordination and follow-up?"]},
+  {title:"Acknowledging & Sharing Feedback", keyAction:"Create cadre-wise or block-wise WhatsApp groups; acknowledge cases to motivate stakeholders.", questions:["Has cadre-wise or block-wise WhatsApp group been created?","Is acknowledging RBSK, WCD, ASHA efforts being practiced to motivate referrals?"]},
+  {title:"Monthly Report to Stakeholders", keyAction:"District monthly report on QR referrals presented to child health stakeholders.", questions:["Is district staff sharing block-wise and cadre-wise referral reports with stakeholders?"]}
+];
+
+// Open Community Engagement Flow
+function openCEFlow(){
+  document.getElementById('overview').style.display='none';
+  document.getElementById('community-flow').style.display='block';
+  pageTitle.textContent = "Community Engagement Flow";
+}
+
+// Voice-over function
+function speakText(text, callback){
+  if('speechSynthesis' in window){
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-GB';
+    utter.rate = 0.8;
+    utter.onend = callback;
+    window.speechSynthesis.speak(utter);
+  } else {
+    if(callback) callback();
+  }
+}
+
+// Node click event with question readout
+ceNodes.forEach(node=>{
+  node.addEventListener('click', ()=>{
+    // Stop any ongoing speech
+    window.speechSynthesis.cancel();
+
+    const index = parseInt(node.dataset.index);
+    ceTitle.textContent = ceData[index].title;
+    ceKeyAction.textContent = ceData[index].keyAction;
+    ceQuestions.innerHTML = '';
+    ceData[index].questions.forEach(q=>{
+      const div = document.createElement('div');
+      div.className='question';
+      div.textContent='❓ '+q;
+      ceQuestions.appendChild(div);
+    });
+    ceDetail.classList.add('active');
+    ceNodes.forEach(n=>n.classList.add('faded'));
+    node.classList.remove('faded');
+    node.classList.add('active');
+
+    // Voice-over: title + key action
+    speakText(ceData[index].title + ". " + ceData[index].keyAction, ()=>readQuestions(0,index));
+  });
+});
+
+// Function to read questions one by one
+function readQuestions(i,index){
+  const questions = ceQuestions.querySelectorAll('.question');
+  if(i >= questions.length) return;
+  const qDiv = questions[i];
+  qDiv.classList.add('active');
+  speakText(qDiv.textContent, ()=>{
+    qDiv.classList.remove('active');
+    setTimeout(()=>readQuestions(i+1,index),300); // slight pause between questions
+  });
+}
+
+// Back to overview
+function backToOverview(){
+  window.speechSynthesis.cancel();
+  document.getElementById('community-flow').style.display='none';
+  document.getElementById('overview').style.display='flex';
+  pageTitle.textContent = "Program Components Overview";
+  ceNodes.forEach(n=>{ n.classList.remove('faded'); n.classList.remove('active'); });
+}
+</script>
+
+</body>
+</html>
